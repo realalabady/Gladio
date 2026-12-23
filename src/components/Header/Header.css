@@ -1,0 +1,250 @@
+/* Gladio — شريط واحد. الارتفاع ≤ 72px. بلا أيقونات. */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: saturate(150%) blur(14px);
+  -webkit-backdrop-filter: saturate(150%) blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+
+.bar {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+
+.brand-logo {
+  width: 32px;
+  height: 32px;
+}
+
+.brand-mark {
+  font-size: 27px;
+  color: var(--ink);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.bar-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.9vw, 26px);
+  margin-inline-end: auto;
+  /* عدد التصنيفات يقرره الأدمن: الزائد يُمرَّر أفقياً ولا يدفع السلة خارج الشاشة */
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.bar-link {
+  position: relative;
+  font-size: 15.5px;
+  color: var(--ink-soft);
+  padding: 6px 0;
+  white-space: nowrap;
+  transition: color 200ms var(--ease);
+}
+
+.bar-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--mint);
+  transform: scaleX(0);
+  transform-origin: inline-end;
+  transition: transform 280ms var(--ease);
+}
+
+.bar-link:hover {
+  color: var(--ink);
+}
+
+.bar-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: inline-start;
+}
+
+.bar-actions {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* أيقونات الرأس: مساحة لمس ٤٤ بكسل، والاسم في aria-label و title */
+.bar-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  color: var(--ink);
+  transition:
+    background-color 200ms var(--ease),
+    color 200ms var(--ease),
+    transform 120ms var(--ease);
+}
+
+.bar-icon:hover {
+  background: var(--sand);
+  color: var(--steel);
+}
+
+.bar-icon:active {
+  transform: scale(0.92);
+}
+
+.bar-cart {
+  position: relative;
+}
+
+.bar-count {
+  position: absolute;
+  top: -1px;
+  inset-inline-end: -4px;
+  min-width: 21px;
+  height: 21px;
+  padding: 0 5px;
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+  background: var(--steel);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 17px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.bar-burger {
+  display: none;
+}
+
+/* ---------- طبقة البحث ---------- */
+.search-layer {
+  position: fixed;
+  inset: 0;
+  top: 72px;
+  z-index: 99;
+}
+
+.search-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 19, 88, 0.44);
+  border: none;
+  cursor: default;
+  z-index: 0;
+}
+
+.search-panel {
+  position: relative;
+  z-index: 1;
+  background: var(--cream);
+  border-bottom: 1px solid var(--line);
+}
+
+.search-panel form {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-block: 26px;
+}
+
+.search-panel input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  padding: 12px 0;
+  font-family: var(--display);
+  font-size: clamp(20px, 3vw, 30px);
+  color: var(--ink);
+}
+
+.search-panel input:focus {
+  outline: none;
+  border-color: var(--camel);
+}
+
+.search-panel input::placeholder {
+  color: var(--mid);
+}
+
+.search-close {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.search-close:hover {
+  color: var(--ink);
+}
+
+/* ---------- درج الجوال ---------- */
+.drawer {
+  overflow: hidden;
+  background: var(--cream);
+  border-bottom: 1px solid var(--line);
+}
+
+.drawer-inner {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 12px;
+}
+
+.drawer-link {
+  padding: 14px 0;
+  font-size: 16.5px;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+@media (max-width: 1040px) {
+  .bar-nav {
+    display: none;
+  }
+
+  .bar {
+    justify-content: space-between;
+    height: 64px;
+    gap: 16px;
+  }
+
+  .bar-burger {
+    display: inline-flex;
+  }
+
+  .search-layer {
+    top: 64px;
+  }
+}
+
+@media (max-width: 520px) {
+  .brand-mark {
+    font-size: 22px;
+  }
+
+  .bar-actions {
+    gap: 4px;
+  }
+}

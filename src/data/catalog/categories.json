@@ -1,0 +1,74 @@
+[
+  {
+    "id": "iphone-pro",
+    "name": "آيفون برو",
+    "nameEn": "iPhone Pro",
+    "icon": "Smartphone",
+    "platform": "ios",
+    "image": "https://images.unsplash.com/photo-1764746250417-2cc103a45a56?auto=format&fit=crop&q=85&w=640&h=640",
+    "order": 0,
+    "showInHeader": false,
+    "showInFooter": true,
+    "showOnHome": true
+  },
+  {
+    "id": "iphone",
+    "name": "آيفون",
+    "nameEn": "iPhone",
+    "icon": "Smartphone",
+    "platform": "ios",
+    "image": "https://images.unsplash.com/photo-1726732958580-fa246c9d3751?auto=format&fit=crop&q=85&w=640&h=640",
+    "order": 1,
+    "showInHeader": false,
+    "showInFooter": true,
+    "showOnHome": true
+  },
+  {
+    "id": "samsung",
+    "name": "سامسونج جالكسي",
+    "nameEn": "Samsung Galaxy",
+    "icon": "TabletSmartphone",
+    "platform": "android",
+    "image": "https://images.unsplash.com/photo-1772182098948-68e2818e9293?auto=format&fit=crop&q=85&w=640&h=640",
+    "order": 2,
+    "showInHeader": true,
+    "showInFooter": true,
+    "showOnHome": true
+  },
+  {
+    "id": "pixel",
+    "name": "جوجل بكسل",
+    "nameEn": "Google Pixel",
+    "icon": "Camera",
+    "platform": "android",
+    "image": "https://images.unsplash.com/photo-1760597371617-5c0652f58178?auto=format&fit=crop&q=85&w=640&h=640",
+    "order": 3,
+    "showInHeader": true,
+    "showInFooter": true,
+    "showOnHome": true
+  },
+  {
+    "id": "xiaomi",
+    "name": "شاومي",
+    "nameEn": "Xiaomi",
+    "icon": "Smartphone",
+    "platform": "android",
+    "image": "https://images.unsplash.com/photo-1774070150555-986bb534e975?auto=format&fit=crop&q=85&w=640&h=640",
+    "order": 4,
+    "showInHeader": true,
+    "showInFooter": true,
+    "showOnHome": true
+  },
+  {
+    "id": "oneplus",
+    "name": "ون بلس",
+    "nameEn": "OnePlus",
+    "icon": "Smartphone",
+    "platform": "android",
+    "image": "https://images.unsplash.com/photo-1757847505239-ce2fb51da67d?auto=format&fit=crop&q=85&w=640&h=640",
+    "order": 5,
+    "showInHeader": false,
+    "showInFooter": true,
+    "showOnHome": true
+  }
+]
